@@ -197,6 +197,13 @@ def plot_latency_metrics(
                 if raw_data[ros_interface] is None:
                     continue
                 for rows in raw_data[ros_interface]:
+                    # Nothing was received: freq_hz is 0 too, so check before dividing by it.
+                    if not rows.all_latency:
+                        print(
+                            f"Error: No latency samples for {middleware} ({rows.node}/{rows.topic}). Skipping."
+                        )
+                        continue
+
                     # Compute time values for each frequency sample
                     sample_times = np.cumsum([1 / rows.freq_hz] * len(rows.all_latency))
 
