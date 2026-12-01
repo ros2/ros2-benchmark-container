@@ -298,7 +298,7 @@ def compare_cpu_usage(results_file: str, show_console: bool = False) -> dict:
                 continue
 
             p_left, mean_x1, mean_x2, std_dev_x1, std_dev_x2 = perform_z_test(
-                multi_process_data, single_process_data, middleware
+                multi_process_data, single_process_data, f"{rmw}/{payload}"
             )
 
             results_data.append(
